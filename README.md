@@ -57,6 +57,9 @@ http://127.0.0.1:8000/admin/
 
 Нажмите `Ctrl + C` в окне, где запущен `runserver`, или закройте это окно.
 
+Figma:
+https://www.figma.com/design/x5EQLVEVwiK6WzdOgqUhNm/Untitled?node-id=0-1&t=YEJlpI4P6j2HKO7V-1
+
 ## Аналитическая часть
 
 ### Аудитория
