@@ -1,0 +1,25 @@
+<article class="slot-card{% if slot.free <= 2 %} slot-card--hot{% endif %}" data-slot="{{ slot.id }}">
+  <div class="slot-card__time">{{ slot.starts_at|time:"H:i" }}</div>
+  <div class="slot-card__main">
+    <div class="slot-card__head">
+      <h3>{{ slot.training.title }}</h3>
+      <span class="price">{{ slot.price }} ₽</span>
+    </div>
+    <p class="slot-card__date">{{ slot.starts_at|date:"d.m.Y" }} · {{ slot.training.duration_min }} мин</p>
+    <p class="slot-card__trainer">{{ slot.trainer.name }} · {{ slot.training.level }}</p>
+    <div class="slot-card__foot">
+      <span class="seats{% if slot.free <= 2 %} seats--low{% endif %}" data-capacity="{{ slot.capacity }}">
+        Свободно {{ slot.free }} из {{ slot.capacity }}
+      </span>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'booking-create' %}">
+          {% csrf_token %}
+          <input type="hidden" name="slot_id" value="{{ slot.id }}">
+          <button class="btn btn--primary btn--sm" type="submit">Записаться</button>
+        </form>
+      {% else %}
+        <a class="btn btn--outline btn--sm" href="{% url 'login' %}">Войти, чтобы записаться</a>
+      {% endif %}
+    </div>
+  </div>
+</article>

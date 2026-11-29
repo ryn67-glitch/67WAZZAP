@@ -1,0 +1,18 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Вход — FitBook{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">С возвращением</p>
+    <h1>Вход</h1>
+    <p class="auth-card__lead">Войдите, чтобы записаться на занятие и управлять своими данными.</p>
+    <form method="post" class="card-form" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn--primary btn--block" type="submit">Войти</button>
+    </form>
+    <p class="auth-card__foot">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+  </div>
+</div>
+{% endblock %}

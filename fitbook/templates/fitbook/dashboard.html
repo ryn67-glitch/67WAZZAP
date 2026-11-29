@@ -1,0 +1,120 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Дашборд — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">Администратор</p>
+  <h1>Панель управления</h1>
+  <p>Загрузка занятий, новые записи, отзывы на модерации и журнал действий.</p>
+  <div class="hero__actions" style="margin-top:20px">
+    <a class="btn btn--primary" href="{% url 'slot-create' %}">Добавить слот</a>
+    <a class="btn btn--outline" href="/admin/">Django Admin</a>
+    <a class="btn btn--ghost" href="{% url 'schedule' %}">Посмотреть расписание</a>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="stats">
+    <div class="stat"><strong>{{ stats.users }}</strong><span>пользователей</span></div>
+    <div class="stat"><strong>{{ stats.new_users }}</strong><span>новых за 7 дней</span></div>
+    <div class="stat"><strong>{{ stats.active_bookings }}</strong><span>активных записей</span></div>
+    <div class="stat"><strong>{{ stats.cancelled }}</strong><span>отмен</span></div>
+  </div>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><strong>{{ stats.upcoming_slots }}</strong><span>будущих слотов</span></div>
+    <div class="stat"><strong>{{ stats.pending_reviews }}</strong><span>отзывов на модерации</span></div>
+    <div class="stat"><strong>{{ stats.conversion }}%</strong><span>регистрация → первая запись</span></div>
+    <div class="stat"><strong>{{ audit|length }}</strong><span>последних событий в журнале</span></div>
+  </div>
+
+  <h2 style="margin-top:44px">Загрузка по направлениям</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Направление</th><th>Мест</th><th>Занято</th><th>Загрузка</th></tr></thead>
+      <tbody>
+        {% for row in load_rows %}
+          <tr>
+            <td>{{ row.training.title }}</td>
+            <td>{{ row.capacity }}</td>
+            <td>{{ row.taken }}</td>
+            <td><div class="bar"><span style="width:{{ row.percent }}%"></span></div>{{ row.percent }}%</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Отзывы на модерации</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Автор</th><th>Направление</th><th>Оценка</th><th>Текст</th><th></th></tr></thead>
+      <tbody>
+        {% for review in pending %}
+          <tr>
+            <td>{{ review.user }}</td><td>{{ review.training.title }}</td><td>{{ review.rating }}/5</td><td>{{ review.text|truncatechars:70 }}</td>
+            <td>
+              <form method="post" action="{% url 'review-publish' review.id %}">
+                {% csrf_token %}<button class="btn btn--primary btn--sm" type="submit">Опубликовать</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5">Новых отзывов нет.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ближайшие слоты</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Дата</th><th>Направление</th><th>Тренер</th><th>Мест</th><th>Цена</th></tr></thead>
+      <tbody>
+        {% for slot in slots %}
+          <tr>
+            <td>{{ slot.starts_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ slot.training.title }}</td><td>{{ slot.trainer.name }}</td>
+            <td>{{ slot.free }}/{{ slot.capacity }}</td><td>{{ slot.price }} ₽</td>
+          </tr>
+        {% empty %}<tr><td colspan="5">Слотов нет.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Последние записи</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Посетитель</th><th>Занятие</th><th>Дата</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+        {% for booking in recent_bookings %}
+          <tr>
+            <td>{{ booking.user|default:"удалённый пользователь" }}</td>
+            <td>{{ booking.slot.training.title }}</td>
+            <td>{{ booking.slot.starts_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ booking.get_status_display }}</td>
+            <td>
+              {% if booking.status == 'booked' %}
+                <form method="post" action="{% url 'admin-booking-cancel' booking.id %}">
+                  {% csrf_token %}<button class="btn btn--danger btn--sm" type="submit">Отменить</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}<tr><td colspan="5">Записей нет.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Журнал действий</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Детали</th></tr></thead>
+      <tbody>
+        {% for item in audit %}
+          <tr><td>{{ item.created_at|date:"d.m.Y H:i" }}</td><td>{{ item.user|default:"система" }}</td><td>{{ item.action }}</td><td>{{ item.detail }}</td></tr>
+        {% empty %}<tr><td colspan="4">Журнал пуст.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

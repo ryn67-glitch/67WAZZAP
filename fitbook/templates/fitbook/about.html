@@ -1,0 +1,41 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}О студии — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">О студии</p>
+  <h1>Место, где тренировка — не очередь в чате</h1>
+  <p>FitBook — Small group studio в Москве. Мы ведём расписание в базе данных, поэтому вы видите реальные свободные места и цену до записи.</p>
+</section>
+
+<section class="section section--alt">
+  <div class="container about-grid grid grid--2">
+    <article class="info-card">
+      <h2>Наш подход</h2>
+      <p>Группы до 16 человек, тренер следит за техникой каждого. Занятия носят физкультурно-оздоровительный характер и не являются медицинскими услугами (323-ФЗ).</p>
+      <p>Мы не собираем лишние данные: ФИО, e-mail, телефон — только то, что нужно для записи и связи.</p>
+    </article>
+    <article class="info-card">
+      <h2>Правила записи</h2>
+      <ul>
+        <li>Запись доступна после регистрации и согласия на обработку ПДн.</li>
+        <li>Цена и длительность указаны в карточке занятия.</li>
+        <li>Отмена — не позднее чем за 2 часа до начала; место освобождается сразу.</li>
+        <li>Оплата производится в студии, онлайн-платёж не производится.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head"><div><p class="eyebrow">Команда</p><h2>Наши тренеры</h2></div></div>
+  {% include 'fitbook/_trainers_teaser.html' %}
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div><h2>Приходите попробовать</h2><p>Первая тренировка поможет понять, подходит ли вам формат.</p></div>
+    <a class="btn btn--primary btn--lg" href="{% url 'schedule' %}">Выбрать занятие</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Расписание — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">Онлайн-запись</p>
+  <h1>Расписание тренировок</h1>
+  <p>Выберите направление и уровень. Места обновляются сразу после записи или отмены — данные хранятся в базе, а не в чате.</p>
+</section>
+
+<section class="container section">
+  <div class="filters">
+    <div class="filters__row">
+      <a class="chip{% if not direction %} is-active{% endif %}" href="{% url 'schedule' %}?level={{ level }}">Все направления</a>
+      {% for item in directions %}
+        <a class="chip{% if direction == item.slug %} is-active{% endif %}" href="{% url 'schedule' %}?direction={{ item.slug }}{% if level %}&level={{ level }}{% endif %}">{{ item.title }}</a>
+      {% endfor %}
+    </div>
+    <div class="filters__row filters__row--sub">
+      <a class="chip chip--level{% if not level %} is-active{% endif %}" href="{% url 'schedule' %}?direction={{ direction }}">Любой уровень</a>
+      {% for item in levels %}
+        <a class="chip chip--level{% if level == item %} is-active{% endif %}" href="{% url 'schedule' %}?{% if direction %}direction={{ direction }}&{% endif %}level={{ item }}">{{ item }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="slot-list">
+    {% for slot in slots %}{% include 'fitbook/_slot_card.html' with slot=slot %}{% empty %}
+      <div class="empty"><h3>На занятие мест нет</h3><p>Попробуйте другой фильтр или загляните позже — расписание обновляется регулярно.</p></div>
+    {% endfor %}
+  </div>
+
+  <p class="legal-note">Цены указаны за одно групповое занятие. Оплата на месте, онлайн-платежи не принимаются. Отмена — не позднее чем за 2 часа до начала.</p>
+</section>
+{% endblock %}

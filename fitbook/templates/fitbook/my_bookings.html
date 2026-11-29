@@ -1,0 +1,56 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Мои записи — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">Личный кабинет</p>
+  <h1>Мои записи</h1>
+  <p>Предстоящие тренировки и история. Отменить запись можно не позднее чем за 2 часа до начала.</p>
+</section>
+
+<section class="container section">
+  <h2>Предстоящие</h2>
+  <div class="booking-list">
+    {% for booking in upcoming %}
+      <article class="booking-row">
+        <div>
+          <span class="booking-row__time">{{ booking.slot.starts_at|time:"H:i" }}</span>
+          <div>
+            <h3>{{ booking.slot.training.title }}</h3>
+            <p>{{ booking.slot.starts_at|date:"d.m.Y" }} · {{ booking.slot.trainer.name }} · {{ booking.slot.price }} ₽</p>
+          </div>
+        </div>
+        <div class="booking-row__actions">
+          <span class="badge badge--ok">Вы записаны</span>
+          <form method="post" action="{% url 'booking-cancel' booking.id %}">
+            {% csrf_token %}
+            <button class="btn btn--danger btn--sm" type="submit">Отменить запись</button>
+          </form>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty"><h3>Пока нет записей</h3><p>Выберите занятие в <a href="{% url 'schedule' %}">расписании</a>.</p></div>
+    {% endfor %}
+  </div>
+
+  <h2 style="margin-top:44px">История</h2>
+  <div class="booking-list">
+    {% for booking in history %}
+      <article class="booking-row">
+        <div>
+          <span class="booking-row__time">{{ booking.slot.starts_at|time:"H:i" }}</span>
+          <div>
+            <h3>{{ booking.slot.training.title }}</h3>
+            <p>{{ booking.slot.starts_at|date:"d.m.Y" }} · {{ booking.slot.trainer.name }}</p>
+          </div>
+        </div>
+        <div class="booking-row__actions">
+          <span class="badge badge--muted">{% if booking.status == 'cancelled' %}Отменена{% else %}Завершена{% endif %}</span>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty empty--sm"><p>История записей пуста.</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Контакты — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">Контакты</p>
+  <h1>Как нас найти</h1>
+  <p>Отвечаем на вопросы о расписании и записи. Для персональных данных используйте раздел профиля — там же можно скачать или удалить свои сведения.</p>
+</section>
+
+<section class="container section">
+  <div class="grid grid--2">
+    <article class="info-card">
+      <h2>Адрес и время</h2>
+      <p><strong>Москва, ул. Спортивная, 12</strong></p>
+      <p>Пн–Пт: 07:30–22:00<br>Сб–Вс: 09:00–20:00</p>
+      <p class="legal-note">Вход за 10 минут до начала. Маты и инвентарь предоставляются.</p>
+    </article>
+    <article class="info-card">
+      <h2>Связаться</h2>
+      <p><a href="tel:+74951204567">+7 (495) 120-45-67</a></p>
+      <p><a href="mailto:hello@fitbook.ru">hello@fitbook.ru</a></p>
+      <p><a href="{% url 'privacy' %}">Политика обработки персональных данных</a></p>
+    </article>
+  </div>
+</section>
+{% endblock %}

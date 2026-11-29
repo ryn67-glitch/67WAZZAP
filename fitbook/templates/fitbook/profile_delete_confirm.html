@@ -1,0 +1,17 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Удаление аккаунта — FitBook{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">152-ФЗ · право на удаление</p>
+    <h1>Удалить аккаунт?</h1>
+    <p class="auth-card__lead">Будут удалены профиль и отзывы, а записи обезличены. Восстановить аккаунт не получится.</p>
+    <form method="post" action="{% url 'profile-delete' %}" class="form-actions">
+      {% csrf_token %}
+      <button class="btn btn--danger" type="submit">Да, удалить данные</button>
+      <a class="btn btn--outline" href="{% url 'profile' %}">Отмена</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

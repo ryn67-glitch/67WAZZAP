@@ -1,0 +1,20 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Новый слот — FitBook{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card auth-card--wide">
+    <p class="eyebrow">Администратор</p>
+    <h1>Добавить слот</h1>
+    <p class="auth-card__lead">Укажите будущие дату и время, ёмкость и цену. Слот сразу появится в расписании.</p>
+    <form method="post" class="card-form" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Сохранить слот</button>
+        <a class="btn btn--outline" href="{% url 'dashboard' %}">Отмена</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

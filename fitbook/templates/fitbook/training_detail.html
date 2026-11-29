@@ -1,0 +1,57 @@
+{% extends 'fitbook/base.html' %}
+{% load static %}
+{% block title %}{{ training.title }} — FitBook{% endblock %}
+
+{% block content %}
+<section class="container detail__intro">
+  <div>
+    <p class="eyebrow">{{ training.level }} · {{ training.duration_min }} минут</p>
+    <h1>{{ training.title }}</h1>
+    <p class="detail__lead">{{ training.description }}</p>
+    <div class="detail__facts">
+      <span>Тренер: {{ training.trainer.name }}</span>
+      <span>Формат: групповая тренировка</span>
+      <span>Возраст: 18+</span>
+    </div>
+    <a class="btn btn--primary btn--lg" href="{% url 'schedule' %}?direction={{ training.slug }}">Выбрать время</a>
+  </div>
+  <div class="detail__art"><img src="{% static training.image_url %}" alt="{{ training.title }}"></div>
+</section>
+
+<section class="section section--alt detail__lower">
+  <div>
+    <h2>Ближайшие занятия</h2>
+    <div class="slot-list">
+      {% for slot in slots %}{% include 'fitbook/_slot_card.html' with slot=slot %}{% empty %}
+        <div class="empty empty--sm"><p>Ближайших слотов нет — загляните позже.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <h2>Отзывы</h2>
+    {% for review in reviews %}
+      <article class="review">
+        <div class="review__stars">{% for i in "12345"|make_list %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <p>{{ review.text }}</p>
+        <small>{{ review.user.full_name|default:review.user.email }} · {{ review.created_at|date:"d.m.Y" }}</small>
+      </article>
+    {% empty %}
+      <div class="empty empty--sm"><p>Отзывов пока нет. Станьте первым!</p></div>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+      <div class="info-card" style="margin-top:20px">
+        <h3>Оставить отзыв</h3>
+        <form method="post" action="{% url 'review-create' %}" class="card-form">
+          {% csrf_token %}
+          <input type="hidden" name="training_id" value="{{ training.id }}">
+          {{ form.as_p }}
+          <button class="btn btn--primary" type="submit">Отправить на модерацию</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="legal-note"><a href="{% url 'login' %}">Войдите</a>, чтобы оставить отзыв.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

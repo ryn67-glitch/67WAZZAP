@@ -1,0 +1,114 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FitBook — онлайн-запись на групповые тренировки фитнес-студии.">
+  <title>{% block title %}FitBook — запись на тренировки{% endblock %}</title>
+  <link rel="icon" href="{% static 'fitbook/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'fitbook/css/style.css' %}">
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip__inner">
+      <span>18+ · Физкультурно-оздоровительные услуги · Не являются медицинскими</span>
+      <span>{{ studio_address }} · {{ studio_phone }}</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{% url 'home' %}">Fit<span>Book</span></a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="is-active"{% endif %}>Главная</a>
+        <a href="{% url 'schedule' %}" {% if request.resolver_match.url_name == 'schedule' %}class="is-active"{% endif %}>Расписание</a>
+        <a href="{% url 'trainings' %}" {% if request.resolver_match.url_name == 'trainings' %}class="is-active"{% endif %}>Тренировки</a>
+        <a href="{% url 'about' %}">О студии</a>
+        <a href="{% url 'contacts' %}">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        {% if user.is_authenticated %}
+          <a class="btn btn--outline btn--sm" href="{% url 'my-bookings' %}">Мои записи</a>
+          {% if user.is_staff %}<a class="btn btn--outline btn--sm" href="{% url 'dashboard' %}">Дашборд</a>{% endif %}
+          <a class="btn btn--ghost btn--sm" href="{% url 'profile' %}">Профиль</a>
+          <form method="post" action="{% url 'logout' %}" class="inline-form">
+            {% csrf_token %}
+            <button class="btn btn--ghost btn--sm" type="submit">Выйти</button>
+          </form>
+        {% else %}
+          <a class="btn btn--outline btn--sm" href="{% url 'login' %}">Вход</a>
+          <a class="btn btn--primary btn--sm" href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+      </div>
+
+      <details class="mobile-nav">
+        <summary class="burger" aria-label="Открыть меню"><span></span><span></span><span></span></summary>
+        <div class="mobile-menu">
+          <nav aria-label="Мобильная навигация">
+            <a href="{% url 'home' %}">Главная</a>
+            <a href="{% url 'schedule' %}">Расписание</a>
+            <a href="{% url 'trainings' %}">Тренировки</a>
+            <a href="{% url 'about' %}">О студии</a>
+            <a href="{% url 'contacts' %}">Контакты</a>
+            {% if user.is_authenticated %}
+              <a href="{% url 'my-bookings' %}">Мои записи</a>
+              <a href="{% url 'profile' %}">Профиль</a>
+              {% if user.is_staff %}<a href="{% url 'dashboard' %}">Дашборд</a>{% endif %}
+            {% else %}
+              <a href="{% url 'login' %}">Вход</a>
+              <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+          </nav>
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}" class="mobile-menu__hint">
+              {% csrf_token %}
+              <button class="btn btn--outline btn--block" type="submit">Выйти из аккаунта</button>
+            </form>
+          {% else %}
+            <p class="mobile-menu__hint">Запись доступна после входа. Регистрация занимает минуту.</p>
+          {% endif %}
+        </div>
+      </details>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container">
+      {% for message in messages %}
+        <div class="notice notice--{{ message.tags|default:'success' }}" role="status">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo logo--footer" href="{% url 'home' %}">Fit<span>Book</span></a>
+        <p>Групповые тренировки в Москве. Онлайн-запись без чатов и таблиц — места и цены всегда видны.</p>
+      </div>
+      <div>
+        <h4>Запись</h4>
+        <a href="{% url 'schedule' %}">Расписание</a>
+        <a href="{% url 'trainings' %}">Направления</a>
+        <a href="{% url 'my-bookings' %}">Мои записи</a>
+      </div>
+      <div>
+        <h4>Студия</h4>
+        <a href="{% url 'about' %}">О студии</a>
+        <a href="{% url 'contacts' %}">Контакты</a>
+        <a href="{% url 'privacy' %}">Политика ПДн</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="tel:+74951204567">{{ studio_phone }}</a>
+        <a href="mailto:{{ studio_email }}">{{ studio_email }}</a>
+        <p>{{ studio_address }}</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

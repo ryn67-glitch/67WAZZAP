@@ -1,0 +1,29 @@
+{% extends 'fitbook/base.html' %}
+{% load static %}
+{% block title %}Направления — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">Направления</p>
+  <h1>Чем можно заняться</h1>
+  <p>Шесть программ для разного уровня подготовки — от мягкой йоги до функционального тренинга.</p>
+</section>
+
+<section class="container section">
+  <div class="grid grid--3">
+    {% for training in trainings %}
+      <a class="class-card" href="{% url 'training-detail' training.slug %}">
+        <div class="class-card__art">
+          <span class="class-card__level">{{ training.level }}</span>
+          <img src="{% static training.image_url %}" alt="" loading="lazy">
+        </div>
+        <div class="class-card__body">
+          <h3>{{ training.title }}</h3>
+          <p>{{ training.description }}</p>
+          <div class="class-card__meta"><span>{{ training.duration_min }} мин</span><span>{{ training.trainer.name }}</span></div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}Профиль — FitBook{% endblock %}
+
+{% block content %}
+<section class="container page-head">
+  <p class="eyebrow">Личный кабинет</p>
+  <h1>Профиль</h1>
+  <p>Данные используются только для записи на занятия. Вы можете изменить их, скачать или удалить аккаунт.</p>
+</section>
+
+<section class="container section">
+  <div class="grid grid--2">
+    <article class="info-card">
+      <h2>Мои данные</h2>
+      <form method="post" class="card-form" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn--primary" type="submit">Сохранить изменения</button>
+      </form>
+      <p class="legal-note">E-mail: {{ user.email }} · Согласие на ПДн: {{ user.consent_at|date:"d.m.Y H:i"|default:"не дано" }}</p>
+    </article>
+    <article class="info-card">
+      <h2>Управление данными</h2>
+      <p>Скачайте копию своего профиля, записей и отзывов в формате JSON — это реализация права на доступ к персональным данным (152-ФЗ).</p>
+      <div class="profile-actions">
+        <a class="btn btn--outline" href="{% url 'api-export' %}">Скачать мои данные (JSON)</a>
+        <a class="btn btn--outline" href="{% url 'my-bookings' %}">Мои записи</a>
+        {% if user.is_staff %}
+          <a class="btn btn--outline" href="{% url 'dashboard' %}">Дашборд администратора</a>
+          <a class="btn btn--ghost" href="/admin/">Django Admin</a>
+        {% endif %}
+        <a class="btn btn--danger" href="{% url 'profile-delete-confirm' %}">Удалить аккаунт и данные</a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

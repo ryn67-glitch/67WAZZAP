@@ -1,0 +1,108 @@
+{% extends 'fitbook/base.html' %}
+{% load static %}
+{% block title %}FitBook — онлайн-запись на групповые тренировки{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <p class="eyebrow">Групповые тренировки · Москва · 18+</p>
+      <h1>Тренировки, которые <em>вдохновляют</em></h1>
+      <p class="hero__lead">Йога, пилатес, функциональный тренинг и танцы. Выберите время, увидьте свободные места и запишитесь за минуту — без звонков и общих чатов.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="{% url 'schedule' %}">Выбрать тренировку</a>
+        <a class="btn btn--outline btn--lg" href="{% url 'trainings' %}">Все направления</a>
+      </div>
+      <ul class="hero__points">
+        <li>Прозрачная цена и число свободных мест</li>
+        <li>Отмена не позднее чем за 2 часа до начала</li>
+        <li>Ваши данные под защитой 152-ФЗ</li>
+      </ul>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__orb"></div>
+      <div class="hero__card hero__card--one"><span>{{ stats.slots }}</span><strong>слотов на неделю</strong><small>обновляются администратором</small></div>
+      <div class="hero__card hero__card--two"><span>{{ stats.bookings }}</span><strong>активных записей</strong><small>каждое место под контролем</small></div>
+      <p class="hero__visual-caption">FITBOOK / LIVE SCHEDULE</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Цифры</p><h2>Студия в цифрах</h2></div>
+      <p>Небольшие группы — значит тренер видит каждого и следит за техникой.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>{{ stats.visitors }}</strong><span>посетителей</span></div>
+      <div class="stat"><strong>{{ stats.bookings }}</strong><span>записей</span></div>
+      <div class="stat"><strong>{{ stats.slots }}</strong><span>будущих слотов</span></div>
+      <div class="stat"><strong>{{ stats.reviews }}</strong><span>отзывов</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Направления</p><h2>Выберите своё</h2></div>
+      <a class="btn btn--text" href="{% url 'trainings' %}">Смотреть все →</a>
+    </div>
+    <div class="grid grid--3">
+      {% for training in trainings %}
+        <a class="class-card" href="{% url 'training-detail' training.slug %}">
+          <div class="class-card__art">
+            <span class="class-card__level">{{ training.level }}</span>
+            <img src="{% static training.image_url %}" alt="" loading="lazy">
+          </div>
+          <div class="class-card__body">
+            <h3>{{ training.title }}</h3>
+            <p>{{ training.description|truncatechars:90 }}</p>
+            <div class="class-card__meta"><span>{{ training.duration_min }} мин</span><span>{{ training.trainer.name }}</span></div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Ближайшие занятия</p><h2>Свободные места</h2></div>
+      <a class="btn btn--text" href="{% url 'schedule' %}">Всё расписание →</a>
+    </div>
+    <div class="slot-list">
+      {% for slot in slots %}{% include 'fitbook/_slot_card.html' with slot=slot %}{% empty %}
+        <div class="empty"><p>Пока нет ближайших занятий. Загляните позже.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow">Команда</p><h2>Тренеры студии</h2></div>
+      <p>Опытные специалисты, которые помогут начать или продолжить практику.</p>
+    </div>
+    <div class="trainers">
+      {% for trainer in trainers %}
+        <article class="trainer">
+          <img src="{% static trainer.avatar_url %}" alt="{{ trainer.name }}" loading="lazy">
+          <h3>{{ trainer.name }}</h3>
+          <p>{{ trainer.specialization }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div><h2>Начните с первого занятия</h2><p>Регистрация бесплатна. Отменить запись можно за 2 часа до начала без штрафа.</p></div>
+    <a class="btn btn--primary btn--lg" href="{% url 'register' %}">Создать аккаунт</a>
+  </div>
+</section>
+{% endblock %}

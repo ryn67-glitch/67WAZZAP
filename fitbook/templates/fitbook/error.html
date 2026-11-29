@@ -1,0 +1,13 @@
+{% extends 'fitbook/base.html' %}
+{% block title %}{{ code }} — FitBook{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">Ошибка {{ code }}</p>
+    <h1>{{ title }}</h1>
+    <p class="auth-card__lead">Возможно, страница была перемещена или у вас нет прав доступа.</p>
+    <a class="btn btn--primary" href="{% url 'home' %}">На главную</a>
+  </div>
+</div>
+{% endblock %}

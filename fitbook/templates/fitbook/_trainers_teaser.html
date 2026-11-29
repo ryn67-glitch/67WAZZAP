@@ -1,0 +1,12 @@
+{% load static %}
+<div class="trainers">
+  {% for trainer in trainers %}
+    <article class="trainer">
+      <img src="{% static trainer.avatar_url %}" alt="{{ trainer.name }}" loading="lazy">
+      <h3>{{ trainer.name }}</h3>
+      <p>{{ trainer.specialization }}</p>
+    </article>
+  {% empty %}
+    <div class="empty empty--sm"><p>Команда обновляется.</p></div>
+  {% endfor %}
+</div>
